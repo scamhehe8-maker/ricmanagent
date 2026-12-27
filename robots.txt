@@ -1,0 +1,5 @@
+# RIC Management — Hospitality & Resort Advisory
+User-agent: *
+Allow: /
+
+Sitemap: https://www.ric-management.com/sitemap.xml
