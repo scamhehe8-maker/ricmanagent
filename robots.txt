@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ric-management.com/sitemap.xml
+Sitemap: https://scamhehe8-maker.github.io/ricmanagent/sitemap.xml
