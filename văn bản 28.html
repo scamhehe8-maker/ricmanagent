@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RIC Management — Tư vấn, setup và quản lý vận hành khách sạn, khu nghỉ dưỡng & F&B tại Việt Nam. Kế thừa di sản từ FIX Hospitality." />
+  <title>RIC Management — Editorial Hospitality &amp; Resort Advisory</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ric: {
+              canvas: '#F6F2EB',
+              paper: '#FCF9F4',
+              linen: '#EDE5D8',
+              ink: '#241B15',
+              umber: '#6A5A4E',
+              gold: '#B8925A',
+              goldLight: '#D8BE94',
+              obsidian: '#16120F',
+              bronze: '#261D17',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ric-gold: #B8925A;
+      --ric-ink: #241B15;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #F6F2EB;
+      color: #241B15;
+      overflow-x: hidden;
+    }
+
+    /* Editorial obsidian & woven silk surface */
+    .obsidian-surface {
+      background-color: #16120F;
+      background-image:
+        radial-gradient(ellipse at 72% 14%, rgba(184, 146, 90, 0.16), transparent 58%),
+        repeating-linear-gradient(0deg, rgba(216, 190, 148, 0.03) 0px, rgba(216, 190, 148, 0.03) 1px, transparent 1px, transparent 5px),
+        repeating-linear-gradient(90deg, rgba(252, 249, 244, 0.02) 0px, rgba(252, 249, 244, 0.02) 1px, transparent 1px, transparent 5px);
+    }
+
+    .hairline-gold {
+      border-color: rgba(184, 146, 90, 0.36);
+    }
+
+    .editorial-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+    }
+
+    .editorial-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(184, 146, 90, 0.85);
+      box-shadow: 0 22px 48px -28px rgba(22, 18, 15, 0.38);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide-over dossier animation */
+    .dossier-panel {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EDE5D8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8925A;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-ric-gold/25 selection:text-ric-ink">
+
+  <!-- Reusable Brand Emblem Definition -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <g id="ric-monogram">
+        <path d="M32 4 C48 17 54 30 54 38 C54 49 44 58 32 60 C20 58 10 49 10 38 C10 30 16 17 32 4 Z" fill="#16120F" stroke="#B8925A" stroke-width="1.6" />
+        <path d="M32 9.5 C44.5 20.5 49.5 31.2 49.5 37.6 C49.5 46.2 41.5 53.2 32 55.2 C22.5 53.2 14.5 46.2 14.5 37.6 C14.5 31.2 19.5 20.5 32 9.5 Z" fill="none" stroke="#D8BE94" stroke-opacity="0.45" stroke-width="0.8" />
+        <path d="M23.5 46.5 L34.5 33.5 C38.5 33.5 42.2 30.8 42.2 26.4 C42.2 21.8 38.6 19.5 33.5 19.5 L24 19.5 L24 22.4 L27.8 22.4 L27.8 43.6 L23.5 43.6 Z M31.5 22.4 L33.3 22.4 C36.4 22.4 38.2 23.9 38.2 26.4 C38.2 28.9 36.3 30.5 33.1 30.5 L31.5 30.5 Z M34.4 34.4 L43.2 46.5 L38.6 46.5 L31.5 36.5 Z" fill="#D8BE94" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="obsidian-surface text-ric-paper border border-ric-gold/60 rounded-sm px-5 py-3.5 shadow-2xl flex items-center gap-3 text-xs tracking-wide">
+      <span class="w-1.5 h-1.5 rounded-full bg-ric-gold shrink-0"></span>
+      <span id="toastText">Đã sao chép thông tin.</span>
+    </div>
+  </div>
+
+  <!-- ===================== 1. STICKY EDITORIAL HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-ric-paper/92 backdrop-blur-md border-b hairline-gold text-ric-ink">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-6">
+      <a href="#top" class="flex items-center gap-3.5 shrink-0 group" aria-label="RIC Management">
+        <svg width="40" height="44" viewBox="0 0 64 64" class="shrink-0 transition-transform duration-500 group-hover:scale-105" aria-hidden="true">
+          <use href="#ric-monogram" />
+        </svg>
+        <div class="leading-none">
+          <span class="block font-serif text-xl sm:text-2xl tracking-[0.14em] font-semibold text-ric-ink">RIC Management</span>
+          <span class="block mt-1 text-[10px] uppercase tracking-[0.24em] text-ric-umber">Hospitality &amp; Resort</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.2em] text-ric-umber font-medium" aria-label="Điều hướng chính">
+        <a href="#di-san" class="hover:text-ric-ink transition-colors">Di sản</a>
+        <a href="#quy-trinh" class="hover:text-ric-ink transition-colors">Quy trình</a>
+        <a href="#hang-muc" class="hover:text-ric-ink transition-colors">12 Hạng mục</a>
+        <a href="#co-cau" class="hover:text-ric-ink transition-colors">Cơ cấu</a>
+        <a href="#du-an" class="hover:text-ric-ink transition-colors">Dự án</a>
+        <a href="#lien-he" class="hover:text-ric-ink transition-colors">Liên hệ</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" data-open-consult class="border border-ric-ink bg-ric-ink hover:bg-ric-gold hover:border-ric-gold text-ric-paper hover:text-ric-obsidian text-[11px] uppercase tracking-[0.2em] font-medium px-5 py-2.5 transition-colors">
+          Đặt lịch tư vấn
+        </button>
+        <button id="mobileMenuBtn" type="button" class="lg:hidden w-10 h-10 border hairline-gold flex items-center justify-center text-ric-ink hover:bg-ric-linen transition" aria-label="Mở menu" aria-expanded="false">
+          <span class="text-sm">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t hairline-gold bg-ric-paper px-6 py-5 space-y-3 text-xs uppercase tracking-[0.2em] text-ric-umber">
+      <a href="#di-san" class="block py-1 hover:text-ric-ink">Di sản</a>
+      <a href="#quy-trinh" class="block py-1 hover:text-ric-ink">Quy trình</a>
+      <a href="#hang-muc" class="block py-1 hover:text-ric-ink">12 Hạng mục</a>
+      <a href="#co-cau" class="block py-1 hover:text-ric-ink">Cơ cấu</a>
+      <a href="#du-an" class="block py-1 hover:text-ric-ink">Dự án</a>
+      <a href="#lien-he" class="block py-1 hover:text-ric-ink">Liên hệ</a>
+    </div>
+  </header>
+
+  <!-- ===================== 2. FULL-BLEED LUXURY HERO ===================== -->
+  <section id="top" class="relative obsidian-surface text-ric-paper border-b border-ric-gold/30 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <!-- Editorial Left Column -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-ric-goldLight">
+            <span class="w-8 h-px bg-ric-gold/70"></span>
+            <span>Vietnam Hospitality &amp; Resort Advisory</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[74px] font-normal tracking-[0.03em] text-ric-paper leading-[1.02]">
+            Kiến tạo chuẩn mực <span class="italic text-ric-goldLight font-light">vận hành</span> bền vững.
+          </h1>
+
+          <p class="font-serif italic text-xl sm:text-2xl text-ric-goldLight/95 tracking-wide">
+            “It Must Be COMPLETE, It's Not The Time For PERFECTION Yet!”
+          </p>
+
+          <p class="text-sm sm:text-base text-ric-paper/75 max-w-xl leading-relaxed font-light">
+            Kế thừa di sản thực chiến từ <span class="text-ric-paper font-medium">FIX Hospitality</span>, <span class="text-ric-paper font-medium">RIC Management</span> đồng hành cùng Chủ đầu tư từ định hướng công năng, thiết lập tiêu chuẩn kỹ thuật, đến quản lý vận hành khách sạn, khu nghỉ dưỡng và F&amp;B.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button type="button" data-open-consult class="bg-ric-gold hover:bg-ric-goldLight text-ric-obsidian text-xs uppercase tracking-[0.2em] font-semibold px-7 py-3.5 transition-colors">
+              Đặt lịch tư vấn
+            </button>
+            <a href="#hang-muc" class="border border-ric-paper/35 hover:border-ric-gold text-ric-paper hover:text-ric-goldLight text-xs uppercase tracking-[0.2em] font-medium px-7 py-3.5 transition-colors">
+              Khám phá 12 hạng mục
+            </a>
+          </div>
+
+          <!-- Contact Hairline Strip -->
+          <div class="pt-6 border-t border-ric-paper/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ric-paper/70">
+            <span>165 Trần Hưng Đạo, Sơn Trà, Đà Nẵng</span>
+            <button type="button" data-copy="info@ric-management.com" class="hover:text-ric-goldLight transition underline underline-offset-4 decoration-ric-gold/40">
+              info@ric-management.com
+            </button>
+            <button type="button" data-copy="0984 555 664" class="hover:text-ric-goldLight transition">0984 555 664</button>
+            <button type="button" data-copy="0357 7777 39" class="hover:text-ric-goldLight transition">0357 7777 39</button>
+          </div>
+        </div>
+
+        <!-- Architectural Framed Showcase Card with Slide Switcher -->
+        <div class="lg:col-span-5">
+          <div id="heroParallaxCard" class="border border-ric-gold/45 bg-ric-bronze/80 p-3.5 sm:p-4 transition-transform duration-500 ease-out">
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-ric-obsidian border border-ric-gold/25">
+              <img
+                id="heroShowcaseImg"
+                src="https://placehold.co/960x1200/1E1712/D8BE94?text=Resort+Ven+Bien"
+                onerror="this.onerror=null;this.src='https://placehold.co/960x1200/1E1712/D8BE94?text=RIC+Management';"
+                alt="Resort ven biển — RIC Management"
+                class="w-full h-full object-cover opacity-90 transition-opacity duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-ric-obsidian via-ric-obsidian/25 to-transparent"></div>
+
+              <div class="absolute bottom-0 inset-x-0 p-6 sm:p-7 space-y-2">
+                <p id="heroShowcaseTag" class="text-[10px] uppercase tracking-[0.26em] text-ric-goldLight">01 / Coastal Sanctuary</p>
+                <h2 id="heroShowcaseTitle" class="font-serif text-3xl text-ric-paper font-normal">Resort ven biển</h2>
+                <p id="heroShowcaseCaption" class="text-xs text-ric-paper/75 leading-relaxed">
+                  Quy hoạch cảnh quan, luồng dịch vụ và tiêu chuẩn lưu trú hài hòa với địa hình ven biển.
+                </p>
+              </div>
+            </div>
+
+            <!-- View Switcher -->
+            <div class="mt-3.5 grid grid-cols-3 gap-2" role="tablist" aria-label="Chuyển cảnh trưng bày">
+              <button type="button" data-hero-slide="0" class="hero-slide-btn py-2.5 px-2 text-[10px] uppercase tracking-[0.16em] border border-ric-gold bg-ric-gold text-ric-obsidian font-semibold transition">
+                Resort ven biển
+              </button>
+              <button type="button" data-hero-slide="1" class="hero-slide-btn py-2.5 px-2 text-[10px] uppercase tracking-[0.16em] border border-ric-paper/20 text-ric-paper/75 hover:border-ric-gold/60 transition">
+                Sảnh &amp; Nội thất
+              </button>
+              <button type="button" data-hero-slide="2" class="hero-slide-btn py-2.5 px-2 text-[10px] uppercase tracking-[0.16em] border border-ric-paper/20 text-ric-paper/75 hover:border-ric-gold/60 transition">
+                Bếp tiêu chuẩn
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. HERITAGE & 6 INVESTOR PILLARS ===================== -->
+  <section id="di-san" class="py-24 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto scroll-mt-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 border-b hairline-gold reveal-item">
+      <div class="lg:col-span-5">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-ric-gold font-medium">Di sản &amp; Triết lý</p>
+        <h2 class="mt-3 font-serif text-4xl sm:text-5xl font-normal text-ric-ink leading-[1.08]">
+          Sự điềm tĩnh của kiến trúc, <span class="italic font-light">kỷ luật</span> của vận hành.
+        </h2>
+      </div>
+      <div class="lg:col-span-7 flex flex-col justify-between gap-6 text-sm sm:text-base text-ric-umber leading-relaxed font-light">
+        <p>
+          RIC Management ra đời để thu hẹp khoảng cách giữa bản vẽ thiết kế giàu cảm xúc và bài toán tài chính — vận hành thực tế. Kế thừa kinh nghiệm từ <strong class="font-medium text-ric-ink">FIX Hospitality</strong>, chúng tôi can thiệp sớm từ khâu công năng, MEP, bếp, đồ vải đến hệ thống PMS/POS và khai trương.
+        </p>
+        <div class="flex flex-wrap gap-8 text-xs uppercase tracking-[0.2em] text-ric-ink">
+          <div><span class="font-serif text-3xl text-ric-gold block">32</span><span class="text-[10px] text-ric-umber">Trang hồ sơ năng lực</span></div>
+          <div><span class="font-serif text-3xl text-ric-gold block">12</span><span class="text-[10px] text-ric-umber">Hạng mục tư vấn</span></div>
+          <div><span class="font-serif text-3xl text-ric-gold block">05</span><span class="text-[10px] text-ric-umber">Khối vận hành chuẩn</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2x3 Hairline Investor Value Grid -->
+    <div class="mt-14 reveal-item">
+      <p class="text-[11px] uppercase tracking-[0.26em] text-ric-umber mb-6">6 Giá trị cốt lõi dành cho Chủ đầu tư</p>
+      <div id="pillarsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l hairline-gold bg-ric-paper"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. 3-PHASE PROCESS STEPPER ===================== -->
+  <section id="quy-trinh" class="py-24 sm:py-28 bg-ric-linen/70 border-y hairline-gold scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-item">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.26em] text-ric-gold font-medium">Lộ trình triển khai</p>
+          <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-normal text-ric-ink">Quy trình 3 giai đoạn</h2>
+        </div>
+        <p class="text-sm text-ric-umber max-w-md font-light">
+          Cấu trúc bàn giao minh bạch theo từng cột mốc, giúp kiểm soát ngân sách và chất lượng dịch vụ.
+        </p>
+      </div>
+
+      <div id="stageTabs" class="grid grid-cols-1 md:grid-cols-3 border hairline-gold bg-ric-paper mb-8" role="tablist" aria-label="Quy trình 3 giai đoạn"></div>
+      <div id="stageDetail" class="bg-ric-paper border hairline-gold p-7 sm:p-11 reveal-item"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. 12 ADVISORY CAPABILITIES ===================== -->
+  <section id="hang-muc" class="py-24 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto scroll-mt-20">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal-item">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.26em] text-ric-gold font-medium">Năng lực chuyên môn</p>
+        <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-normal text-ric-ink">12 Hạng mục tư vấn</h2>
+        <p class="mt-2 text-sm text-ric-umber font-light">Chọn một hạng mục để mở hồ sơ chi tiết (01 / 02 / 03) và điền sẵn yêu cầu tư vấn.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Lọc nhóm hạng mục">
+        <button type="button" data-cap-filter="all" class="cap-filter active-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border border-ric-ink bg-ric-ink text-ric-paper transition">
+          Tất cả
+        </button>
+        <button type="button" data-cap-filter="arch" class="cap-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border hairline-gold bg-ric-paper text-ric-ink hover:border-ric-ink transition">
+          Kiến trúc &amp; Công năng
+        </button>
+        <button type="button" data-cap-filter="ops" class="cap-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border hairline-gold bg-ric-paper text-ric-ink hover:border-ric-ink transition">
+          Vận hành &amp; Tiêu chuẩn
+        </button>
+        <button type="button" data-cap-filter="tech" class="cap-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border hairline-gold bg-ric-paper text-ric-ink hover:border-ric-ink transition">
+          Công nghệ &amp; Khai trương
+        </button>
+      </div>
+    </div>
+
+    <div id="capabilitiesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal-item"></div>
+  </section>
+
+  <!-- ===================== 6. EXECUTIVE ORGANIZATION CHART ===================== -->
+  <section id="co-cau" class="py-24 sm:py-28 obsidian-surface text-ric-paper border-y border-ric-gold/30 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-2xl mb-14 reveal-item">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-ric-goldLight">Quản trị nhân sự Hotel – Resort</p>
+        <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-normal text-ric-paper">Cơ cấu tổ chức vận hành</h2>
+        <p class="mt-3 text-sm text-ric-paper/70 font-light">
+          Phân định thẩm quyền từ Chủ đầu tư, Ban Giám đốc &amp; Trợ lý tới 5 khối vận hành. Bấm vào từng khối để xem chi tiết bộ phận.
+        </p>
+      </div>
+
+      <!-- Executive Top Tier -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 reveal-item">
+        <div class="border border-ric-gold/60 bg-ric-bronze/70 p-5">
+          <span class="text-[10px] uppercase tracking-[0.22em] text-ric-goldLight">Cấp 01</span>
+          <p class="mt-1 font-serif text-2xl text-ric-paper">Chủ đầu tư</p>
+          <p class="mt-1 text-xs text-ric-paper/65">Định hướng vốn, chiến lược dài hạn &amp; phê duyệt ngân sách.</p>
+        </div>
+        <div class="border border-ric-paper/30 bg-ric-obsidian p-5">
+          <span class="text-[10px] uppercase tracking-[0.22em] text-ric-goldLight">Cấp 02</span>
+          <p class="mt-1 font-serif text-2xl text-ric-paper">Ban Giám đốc</p>
+          <p class="mt-1 text-xs text-ric-paper/65">Điều hành tổng thể, kiểm soát KPI, S.O.P &amp; chất lượng dịch vụ.</p>
+        </div>
+        <div class="border border-ric-paper/20 bg-ric-obsidian/70 p-5">
+          <span class="text-[10px] uppercase tracking-[0.22em] text-ric-goldLight">Điều phối</span>
+          <p class="mt-1 font-serif text-2xl text-ric-paper">Trợ lý Ban Giám đốc</p>
+          <p class="mt-1 text-xs text-ric-paper/65">Tổng hợp báo cáo liên khối, lịch trình &amp; đối soát hồ sơ.</p>
+        </div>
+      </div>
+
+      <!-- 5 Divisions Tabs + Detail Drawer/Panel -->
+      <div id="orgTabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6 reveal-item" role="tablist" aria-label="5 Khối vận hành"></div>
+      <div id="orgDetailPanel" class="border border-ric-gold/45 bg-ric-bronze/65 p-7 sm:p-9 reveal-item"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. FEATURED PROJECTS & AWARDS ===================== -->
+  <section id="du-an" class="py-24 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto scroll-mt-20">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-item">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.26em] text-ric-gold font-medium">Danh mục công trình</p>
+        <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-normal text-ric-ink">Dự án &amp; Giải thưởng tiêu biểu</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Lọc dự án">
+        <button type="button" data-proj-filter="all" class="proj-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border border-ric-ink bg-ric-ink text-ric-paper transition">
+          Tất cả
+        </button>
+        <button type="button" data-proj-filter="hotel" class="proj-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border hairline-gold bg-ric-paper text-ric-ink hover:border-ric-ink transition">
+          Hotel &amp; Resort
+        </button>
+        <button type="button" data-proj-filter="events-fb" class="proj-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border hairline-gold bg-ric-paper text-ric-ink hover:border-ric-ink transition">
+          Sự kiện &amp; F&amp;B
+        </button>
+      </div>
+    </div>
+
+    <div id="projectsShowcase" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-item"></div>
+  </section>
+
+  <!-- ===================== 8. CIP NOTE & EDITORIAL AUDIT BANNER ===================== -->
+  <section class="pb-20 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto reveal-item">
+    <div class="border hairline-gold bg-ric-paper p-7 sm:p-9 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+      <div class="space-y-2.5 max-w-4xl">
+        <p class="text-[10px] uppercase tracking-[0.26em] text-ric-gold font-semibold">Editorial Audit &amp; C.I.P Note</p>
+        <h3 class="font-serif text-2xl sm:text-3xl text-ric-ink font-normal">
+          Ghi chú đối chiếu hồ sơ năng lực 32 trang (chờ tài liệu quy chuẩn C.I.P riêng)
+        </h3>
+        <p class="text-xs sm:text-sm text-ric-umber leading-relaxed font-light">
+          Bản dựng này phản ánh nội dung từ <span class="text-ric-ink font-medium">RIC Management Company Profile VN Full 1126.pptx</span> (bao gồm mục <em>09. Tư vấn bộ nhận diện thương hiệu – C.I.P</em>), chưa thay thế bộ Brand Book / CIP chi tiết. Khi rà soát bản trình chiếu gốc, đề nghị kiểm tra: (1) lỗi chính tả tên thương hiệu xuất hiện rải rác như <em class="italic">“RIC Managemnet”</em>, <em class="italic">“RIC Managment”</em>; (2) các thư cảm ơn, chứng nhận hoặc giải thưởng còn gắn tên <strong class="font-medium text-ric-ink">FIX Hospitality</strong> để đồng bộ pháp nhân công bố.
+        </p>
+      </div>
+      <span class="shrink-0 self-start border hairline-gold px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-ric-umber">
+        Draft Review
+      </span>
+    </div>
+  </section>
+
+  <!-- ===================== 9. LUXURY FOOTER ===================== -->
+  <footer id="lien-he" class="obsidian-surface text-ric-paper border-t border-ric-gold/40 py-16 px-5 sm:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 text-sm">
+      <div class="md:col-span-5 space-y-4">
+        <div class="flex items-center gap-3.5">
+          <svg width="42" height="46" viewBox="0 0 64 64" aria-hidden="true">
+            <use href="#ric-monogram" />
+          </svg>
+          <div>
+            <p class="font-serif text-2xl tracking-[0.12em] text-ric-paper">RIC Management</p>
+            <p class="font-serif italic text-xs text-ric-goldLight">“It Must Be COMPLETE, It's Not The Time For PERFECTION Yet!”</p>
+          </div>
+        </div>
+        <p class="text-xs text-ric-paper/65 leading-relaxed max-w-md font-light">
+          Tư vấn, thiết lập công năng và quản lý vận hành khách sạn, khu nghỉ dưỡng &amp; F&amp;B tại Việt Nam. Kế thừa kinh nghiệm từ FIX Hospitality.
+        </p>
+      </div>
+
+      <div class="md:col-span-4 space-y-2.5 text-xs text-ric-paper/80">
+        <p class="text-[10px] uppercase tracking-[0.24em] text-ric-goldLight mb-3">Liên hệ trực tiếp</p>
+        <div class="flex items-center justify-between gap-2 border-b border-ric-paper/10 pb-2">
+          <span>165 Trần Hưng Đạo, Sơn Trà, Đà Nẵng</span>
+          <button type="button" data-copy="165 Trần Hưng Đạo, Sơn Trà, Đà Nẵng" class="text-[10px] uppercase tracking-wider text-ric-goldLight hover:underline shrink-0">Copy</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-ric-paper/10 pb-2">
+          <a href="mailto:info@ric-management.com" class="hover:text-ric-goldLight">info@ric-management.com</a>
+          <button type="button" data-copy="info@ric-management.com" class="text-[10px] uppercase tracking-wider text-ric-goldLight hover:underline shrink-0">Copy</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 pb-1">
+          <span>0984 555 664 | 0357 7777 39</span>
+          <button type="button" data-copy="0984 555 664 / 0357 7777 39" class="text-[10px] uppercase tracking-wider text-ric-goldLight hover:underline shrink-0">Copy</button>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col md:items-end justify-between gap-6">
+        <button type="button" data-open-consult class="bg-ric-gold hover:bg-ric-goldLight text-ric-obsidian text-[11px] uppercase tracking-[0.2em] font-semibold px-6 py-3 transition">
+          Đặt lịch tư vấn
+        </button>
+        <p class="text-[11px] text-ric-paper/50">© <span id="yearNow"></span> RIC Management.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SLIDE-OVER CAPABILITY DOSSIER ===================== -->
+  <div id="dossierDrawer" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" class="hidden fixed inset-0 z-50">
+    <div id="dossierBackdrop" class="fixed inset-0 bg-ric-obsidian/70 backdrop-blur-xs"></div>
+    <aside id="dossierPanel" class="dossier-panel fixed right-0 top-0 bottom-0 w-full max-w-xl bg-ric-paper text-ric-ink border-l border-ric-gold/50 shadow-2xl flex flex-col translate-x-full">
+      <div class="obsidian-surface text-ric-paper px-7 py-6 flex items-start justify-between gap-4 border-b border-ric-gold/30">
+        <div>
+          <p id="dossierMeta" class="text-[10px] uppercase tracking-[0.24em] text-ric-goldLight"></p>
+          <h3 id="dossierTitle" class="font-serif text-3xl font-normal text-ric-paper mt-1"></h3>
+          <p id="dossierSubtitle" class="text-xs text-ric-paper/75 mt-2 leading-relaxed font-light"></p>
+        </div>
+        <button id="closeDossierBtn" type="button" class="w-9 h-9 border border-ric-paper/25 text-ric-paper hover:border-ric-gold hover:text-ric-goldLight text-sm shrink-0 transition" aria-label="Đóng hồ sơ">✕</button>
+      </div>
+
+      <div id="dossierSteps" class="flex-1 overflow-y-auto p-7 space-y-4"></div>
+
+      <div class="px-7 py-5 border-t hairline-gold bg-ric-linen/60 flex items-center justify-between gap-4">
+        <button id="closeDossierFooter" type="button" class="text-xs uppercase tracking-[0.2em] text-ric-umber hover:text-ric-ink transition">
+          Đóng
+        </button>
+        <button id="dossierBookBtn" type="button" class="bg-ric-ink hover:bg-ric-gold text-ric-paper hover:text-ric-obsidian text-xs uppercase tracking-[0.2em] font-medium px-6 py-3 transition">
+          Đặt lịch hạng mục này
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================== CONSULTATION BOOKING MODAL ===================== -->
+  <div id="consultModal" role="dialog" aria-modal="true" aria-labelledby="consultModalTitle" class="hidden fixed inset-0 z-50 bg-ric-obsidian/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ric-paper border border-ric-gold/60 max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="obsidian-surface text-ric-paper px-7 py-6 flex items-center justify-between border-b border-ric-gold/30">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.26em] text-ric-goldLight">RIC Management</p>
+          <h3 id="consultModalTitle" class="font-serif text-3xl font-normal text-ric-paper mt-0.5">Đặt lịch tư vấn</h3>
+        </div>
+        <button id="closeConsultBtn" type="button" class="w-9 h-9 border border-ric-paper/25 text-ric-paper hover:border-ric-gold text-sm" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="consultForm" class="p-7 space-y-4">
+        <div>
+          <label for="consultCategory" class="block text-[10px] uppercase tracking-[0.22em] text-ric-umber font-semibold mb-1.5">Hạng mục tư vấn</label>
+          <select id="consultCategory" class="w-full border hairline-gold bg-white px-4 py-3 text-sm text-ric-ink focus:outline-none focus:border-ric-gold"></select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="consultName" class="block text-[10px] uppercase tracking-[0.22em] text-ric-umber font-semibold mb-1.5">Họ và tên</label>
+            <input id="consultName" type="text" required placeholder="Nguyễn Văn A" class="w-full border hairline-gold bg-white px-4 py-3 text-sm text-ric-ink focus:outline-none focus:border-ric-gold" />
+          </div>
+          <div>
+            <label for="consultPhone" class="block text-[10px] uppercase tracking-[0.22em] text-ric-umber font-semibold mb-1.5">Số điện thoại</label>
+            <input id="consultPhone" type="tel" required placeholder="09xx xxx xxx" class="w-full border hairline-gold bg-white px-4 py-3 text-sm text-ric-ink focus:outline-none focus:border-ric-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label for="consultNote" class="block text-[10px] uppercase tracking-[0.22em] text-ric-umber font-semibold mb-1.5">Ghi chú dự án</label>
+          <textarea id="consultNote" rows="3" placeholder="Quy mô phòng, vị trí, giai đoạn triển khai..." class="w-full border hairline-gold bg-white px-4 py-3 text-sm text-ric-ink focus:outline-none focus:border-ric-gold"></textarea>
+        </div>
+
+        <div id="consultFeedback" class="hidden border border-ric-gold/70 bg-ric-linen/80 p-4 text-xs text-ric-ink leading-relaxed"></div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button id="cancelConsultBtn" type="button" class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-ric-umber hover:text-ric-ink transition">
+            Hủy
+          </button>
+          <button type="submit" class="bg-ric-ink hover:bg-ric-gold text-ric-paper hover:text-ric-obsidian text-xs uppercase tracking-[0.2em] font-semibold px-7 py-3 transition">
+            Gửi yêu cầu
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById('yearNow');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Toast helper
+      const toastBanner = document.getElementById('toastBanner');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastBanner || !toastText) return;
+        toastText.textContent = msg;
+        toastBanner.classList.remove('opacity-0', 'translate-y-3');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+          toastBanner.classList.add('opacity-0', 'translate-y-3');
+        }, 2600);
+      }
+
+      // Clipboard copy with fallback
+      function copyText(text) {
+        const fallbackCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          showToast(`Đã sao chép: ${text}`);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(`Đã sao chép: ${text}`)).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy]');
+        if (copyBtn) copyText(copyBtn.dataset.copy);
+      });
+
+      // Scroll reveal observer
+      const revealEls = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      // Hero Showcase Switcher + subtle parallax
+      const heroSlides = [
+        {
+          tag: '01 / Coastal Sanctuary',
+          title: 'Resort ven biển',
+          caption: 'Quy hoạch cảnh quan, luồng dịch vụ và tiêu chuẩn lưu trú hài hòa với địa hình ven biển.',
+          img: 'https://placehold.co/960x1200/1E1712/D8BE94?text=Resort+Ven+Bien'
+        },
+        {
+          tag: '02 / Lobby & Interiors',
+          title: 'Sảnh & Nội thất',
+          caption: 'Ngôn ngữ vật liệu trầm ấm, ánh sáng có chủ đích và tối ưu công năng đón tiếp.',
+          img: 'https://placehold.co/960x1200/241B15/E5CFA3?text=Sanh+Va+Noi+That'
+        },
+        {
+          tag: '03 / Culinary Architecture',
+          title: 'Bếp tiêu chuẩn',
+          caption: 'Phân luồng sạch – bẩn, công suất MEP và tổ chức bếp đạt chuẩn vận hành khách sạn.',
+          img: 'https://placehold.co/960x1200/16120F/C8A46B?text=Bep+Tieu+Chuan'
+        }
+      ];
+
+      const heroImg = document.getElementById('heroShowcaseImg');
+      const heroTag = document.getElementById('heroShowcaseTag');
+      const heroTitle = document.getElementById('heroShowcaseTitle');
+      const heroCaption = document.getElementById('heroShowcaseCaption');
+      const heroBtns = document.querySelectorAll('.hero-slide-btn');
+
+      heroBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.heroSlide);
+          const slide = heroSlides[idx];
+          if (!slide || !heroImg) return;
+
+          heroBtns.forEach((b, i) => {
+            b.className = i === idx
+              ? 'hero-slide-btn py-2.5 px-2 text-[10px] uppercase tracking-[0.16em] border border-ric-gold bg-ric-gold text-ric-obsidian font-semibold transition'
+              : 'hero-slide-btn py-2.5 px-2 text-[10px] uppercase tracking-[0.16em] border border-ric-paper/20 text-ric-paper/75 hover:border-ric-gold/60 transition';
+          });
+
+          heroImg.style.opacity = '0.35';
+          setTimeout(() => {
+            heroImg.src = slide.img;
+            heroImg.alt = `${slide.title} — RIC Management`;
+            if (heroTag) heroTag.textContent = slide.tag;
+            if (heroTitle) heroTitle.textContent = slide.title;
+            if (heroCaption) heroCaption.textContent = slide.caption;
+            heroImg.style.opacity = '0.9';
+          }, 160);
+        });
+      });
+
+      const heroParallaxCard = document.getElementById('heroParallaxCard');
+      if (heroParallaxCard && window.matchMedia('(pointer: fine)').matches) {
+        heroParallaxCard.addEventListener('mousemove', (e) => {
+          const r = heroParallaxCard.getBoundingClientRect();
+          const dx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+          const dy = ((e.clientY - r.top) / r.height - 0.5) * -6;
+          heroParallaxCard.style.transform = `perspective(900px) rotateY(${dx}deg) rotateX(${dy}deg)`;
+        });
+        heroParallaxCard.addEventListener('mouseleave', () => {
+          heroParallaxCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // 6 Investor Value Pillars (2x3 hairline grid)
+      const pillars = [
+        { num: '01', title: 'Tối ưu đầu tư', desc: 'Rút ngắn thời gian triển khai, tăng hiệu quả sử dụng tài nguyên và đẩy nhanh tiến độ vận hành.' },
+        { num: '02', title: 'Chiến lược rõ ràng', desc: 'Phân tích thị trường, xác lập định vị thương hiệu và mô hình kinh doanh phù hợp từng phân khúc.' },
+        { num: '03', title: 'Chuẩn hóa quy trình', desc: 'Thiết lập hệ thống S.O.P, tiêu chuẩn ngành và chính sách hạn chế rủi ro nhân sự, pháp lý, tài chính.' },
+        { num: '04', title: 'Phát triển đội ngũ', desc: 'Tuyển dụng đúng người, đào tạo bài bản để xây dựng đội ngũ chuyên nghiệp và tận tâm.' },
+        { num: '05', title: 'Tối ưu chi phí', desc: 'Kiểm soát ngân sách hiệu quả, đồng bộ marketing và tiếp cận đúng tệp khách hàng mục tiêu.' },
+        { num: '06', title: 'Khởi động suôn sẻ', desc: 'Đồng hành xuyên suốt giai đoạn khai trương, tạo nền tảng vững chắc để mở rộng hoặc nhượng quyền.' }
+      ];
+
+      const pillarsGrid = document.getElementById('pillarsGrid');
+      if (pillarsGrid) {
+        pillarsGrid.innerHTML = pillars.map(p => `
+          <article class="border-r border-b hairline-gold p-7 sm:p-8 bg-ric-paper hover:bg-ric-linen/35 transition-colors">
+            <span class="text-[11px] tracking-[0.24em] text-ric-gold font-medium">${p.num}</span>
+            <h3 class="mt-3 font-serif text-2xl text-ric-ink font-normal">${p.title}</h3>
+            <p class="mt-2.5 text-sm text-ric-umber leading-relaxed font-light">${p.desc}</p>
+          </article>
+        `).join('');
+      }
+
+      // 3-Phase Process Stepper
+      const stages = [
+        {
+          code: '01',
+          title: 'Tiền triển khai',
+          summary: 'Đặt nền móng chiến lược, pháp lý, công năng và định vị trước khi thi công đại trà.',
+          items: [
+            'Khảo sát & nghiên cứu tiền khả thi',
+            'Lập mô hình & chiến lược',
+            'Thiết kế thương hiệu & công năng',
+            'Pháp lý – S.O.P',
+            'Tư vấn giải pháp hoàn thiện'
+          ]
+        },
+        {
+          code: '02',
+          title: 'Triển khai hành động',
+          summary: 'Đồng bộ nhân sự, công nghệ, marketing và hoàn thiện tổng thể để sẵn sàng đón khách.',
+          items: [
+            'Tuyển dụng – Đào tạo',
+            'Hệ thống phần mềm',
+            'Chiến lược Marketing – Sales',
+            'Setup tổng thể',
+            'Soft Opening – Test'
+          ]
+        },
+        {
+          code: '03',
+          title: 'Vận hành chính thức',
+          summary: 'Duy trì chất lượng dịch vụ ổn định, kiểm soát chi phí và mở rộng mô hình bền vững.',
+          items: [
+            'Vận hành thường nhật',
+            'Giám sát – Đào tạo tiếp tục',
+            'Phát triển & nhân bản mô hình'
+          ]
+        }
+      ];
+
+      let activeStage = 0;
+      const stageTabs = document.getElementById('stageTabs');
+      const stageDetail = document.getElementById('stageDetail');
+
+      function renderStages() {
+        if (!stageTabs || !stageDetail) return;
+        stageTabs.innerHTML = stages.map((s, idx) => {
+          const active = idx === activeStage;
+          return `
+            <button type="button" role="tab" aria-selected="${active}" data-stage-idx="${idx}"
+              class="text-left p-6 border-r last:border-r-0 hairline-gold transition-colors ${active ? 'obsidian-surface text-ric-paper' : 'bg-ric-paper text-ric-ink hover:bg-ric-linen/50'}">
+              <span class="block text-[10px] uppercase tracking-[0.25em] ${active ? 'text-ric-goldLight' : 'text-ric-gold'}">Giai đoạn ${s.code}</span>
+              <span class="mt-1.5 block font-serif text-2xl font-normal">${s.title}</span>
+            </button>
+          `;
+        }).join('');
+
+        const cur = stages[activeStage];
+        stageDetail.innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b hairline-gold">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-ric-gold">Giai đoạn ${cur.code}</p>
+              <h3 class="mt-1 font-serif text-3xl text-ric-ink font-normal">${cur.title}</h3>
+              <p class="mt-2 text-sm text-ric-umber font-light max-w-2xl">${cur.summary}</p>
+            </div>
+            <button type="button" data-open-consult class="border border-ric-ink text-ric-ink hover:bg-ric-ink hover:text-ric-paper text-[11px] uppercase tracking-[0.2em] px-6 py-3 shrink-0 self-start transition-colors">
+              Trao đổi giai đoạn này
+            </button>
+          </div>
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${cur.items.map((item, i) => `
+              <div class="border hairline-gold bg-ric-canvas/70 px-5 py-4 flex items-center gap-3.5">
+                <span class="font-serif text-lg text-ric-gold">0${i + 1}</span>
+                <span class="text-sm text-ric-ink">${item}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      stageTabs?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-stage-idx]');
+        if (!btn) return;
+        activeStage = Number(btn.dataset.stageIdx);
+        renderStages();
+      });
+      renderStages();
+
+      // 12 Advisory Capabilities
+      const groupNames = {
+        arch: 'Kiến trúc & Công năng',
+        ops: 'Vận hành & Tiêu chuẩn',
+        tech: 'Công nghệ & Khai trương'
+      };
+
+      const capabilities = [
+        { num: '01', group: 'arch', title: 'Tư vấn công năng & kỹ thuật', subtitle: 'Định hướng thiết kế theo tiêu chuẩn ngành, gắn kết yêu cầu đầu tư với hiệu quả vận hành.', steps: [
+          { code: '01', name: 'Định hướng công năng', text: 'Xác lập công năng và yêu cầu kỹ thuật phù hợp phân khúc, cấp hạng khách sạn hoặc resort.' },
+          { code: '02', name: 'Rà soát & thẩm định', text: 'Sàng lọc hồ sơ, năng lực đơn vị tư vấn và nhà thầu đối chiếu với tiêu chuẩn ngành.' },
+          { code: '03', name: 'Xử lý vấn đề triển khai', text: 'Phân tích các vấn đề phát sinh trong xây dựng và đề xuất giải pháp khả thi.' }
+        ]},
+        { num: '02', group: 'arch', title: 'Kiến trúc sư & kỹ sư', subtitle: 'Phối hợp thiết kế kiến trúc, kỹ thuật và kiểm soát chất lượng trong triển khai.', steps: [
+          { code: '01', name: 'Hoạch định & phối hợp thiết kế', text: 'Xác định tiện ích, rà soát thiết kế cơ sở qua ma trận phòng và khu chức năng.' },
+          { code: '02', name: 'Rà soát hồ sơ & giải pháp kỹ thuật', text: 'Đối chiếu kiến trúc và MEP: thang máy, điện nước, bếp, kho đông – mát, quầy bar.' },
+          { code: '03', name: 'Kiểm tra hiện trường & hoàn thiện', text: 'Kiểm tra độ bền, cách âm, chống cháy, kháng axit và cách nhiệt.' }
+        ]},
+        { num: '03', group: 'arch', title: 'Tư vấn thiết kế & tổ chức bếp tiêu chuẩn', subtitle: 'Thiết kế khu bếp phù hợp mô hình kinh doanh, thực đơn, công suất và quy trình.', steps: [
+          { code: '01', name: 'Xác định mô hình bếp', text: 'Bếp nóng, bếp lạnh, sơ chế, bếp bánh, bếp tiệc hoặc bếp trình diễn.' },
+          { code: '02', name: 'Bố trí mặt bằng & luồng vận hành', text: 'Phân luồng nhân sự, thực phẩm sạch – bẩn và chất thải hạn chế giao cắt.' },
+          { code: '03', name: 'Thiết bị & hệ thống kỹ thuật', text: 'Định hướng công suất thiết bị, điện, cấp thoát nước, hút khói, gas và kho lạnh.' }
+        ]},
+        { num: '04', group: 'arch', title: 'Tư vấn thiết kế công năng & nội thất', subtitle: 'Tối ưu không gian từ góc nhìn thiết kế và vận hành khách sạn.', steps: [
+          { code: '01', name: 'Rà soát mặt bằng & công năng', text: 'Đánh giá phân khu chức năng, luồng khách – nhân viên – phục vụ.' },
+          { code: '02', name: 'Định hướng concept & nội thất', text: 'Phát triển ý tưởng không gian cho phòng ngủ, hành lang, sảnh và khu công cộng.' },
+          { code: '03', name: 'Vật liệu, thiết bị & hoàn thiện', text: 'Tư vấn sàn, trần, tường, cửa, đồ vải đảm bảo thẩm mỹ và độ bền.' }
+        ]},
+        { num: '05', group: 'ops', title: 'Tư vấn chăn ga, gối & nệm (Bedding standard)', subtitle: 'Giải pháp giường ngủ phù hợp tiêu chuẩn khách sạn, resort và hiệu quả khai thác.', steps: [
+          { code: '01', name: 'Lựa chọn nệm', text: 'Lò xo túi độc lập, foam hoặc hybrid theo ngân sách và tần suất khai thác.' },
+          { code: '02', name: 'Chăn ga (drap) & gối', text: 'Chất liệu, mật độ sợi, kích thước, màu sắc và độ bền giặt sấy.' },
+          { code: '03', name: 'Tiêu chuẩn sử dụng & bảo quản', text: 'Định mức dự phòng, chu kỳ thay thế, quy trình giặt là và lưu kho.' }
+        ]},
+        { num: '06', group: 'ops', title: 'Tư vấn hệ thống giặt là (ủi) – Laundry', subtitle: 'Đúng quy trình, ổn định chất lượng và kiểm soát chi phí đồ vải.', steps: [
+          { code: '01', name: 'Thiết bị & bố trí', text: 'Máy giặt, máy sấy, máy là – cán và tổ chức luồng xử lý đồ vải.' },
+          { code: '02', name: 'Quy trình & hóa chất', text: 'Chương trình giặt theo nhóm vải, hạn chế phai màu và co rút.' },
+          { code: '03', name: 'Chất lượng & chi phí vận hành', text: 'Kiểm soát nhiệt độ, nước, năng lượng, thời gian và tiêu chí nghiệm thu.' }
+        ]},
+        { num: '07', group: 'arch', title: 'Tư vấn thiết kế cảnh quan', subtitle: 'Tổ chức không gian ngoài trời hài hòa với kiến trúc và trải nghiệm khách.', steps: [
+          { code: '01', name: 'Ý tưởng & tổ chức mặt bằng', text: 'Chủ đề cảnh quan, phân khu và lối đi bộ theo trải nghiệm lưu trú.' },
+          { code: '02', name: 'Cây xanh & không gian', text: 'Cây xanh, thảm phủ, mặt nước và vật liệu hài hòa kiến trúc.' },
+          { code: '03', name: 'Rà soát & phối hợp kỹ thuật', text: 'Kiểm tra cao độ, vị trí hạng mục và kết nối hạ tầng, khối nhà.' }
+        ]},
+        { num: '08', group: 'arch', title: 'Chiếu sáng & thiết bị nghe nhìn', subtitle: 'Giải pháp chiếu sáng và nghe nhìn phù hợp công năng, thẩm mỹ và vận hành.', steps: [
+          { code: '01', name: 'Giải pháp chiếu sáng', text: 'Cân đối ánh sáng chức năng, điểm nhấn và trang trí cho sảnh, nhà hàng, phòng họp.' },
+          { code: '02', name: 'Thiết bị nghe nhìn', text: 'TV, âm thanh, trình chiếu, màn hình LED và thiết bị sân khấu.' },
+          { code: '03', name: 'Đồng bộ & hiệu quả', text: 'Phối hợp điện nhẹ, nội thất và kiến trúc; tiết kiệm năng lượng, dễ bảo trì.' }
+        ]},
+        { num: '09', group: 'tech', title: 'Tư vấn bộ nhận diện thương hiệu – C.I.P', subtitle: 'Hệ thống nhận diện đồng bộ, nhất quán với kiến trúc và định vị thương hiệu.', steps: [
+          { code: '01', name: 'Nhận diện & định hướng', text: 'Tư vấn ý tưởng CIP & Identity thống nhất với kiến trúc và trải nghiệm khách.' },
+          { code: '02', name: 'Ấn phẩm & điểm chạm', text: 'Brochure, catalogue, menu, biển chỉ dẫn, vật dụng phòng và biểu mẫu.' },
+          { code: '03', name: 'Đồng phục & vật liệu', text: 'Kiểu dáng, màu sắc, chất liệu đồng phục và phối hợp nhà cung cấp.' }
+        ]},
+        { num: '10', group: 'tech', title: 'Tư vấn hệ thống camera & hạ tầng Wi-Fi', subtitle: 'Hạ tầng giám sát và kết nối ổn định, an toàn cho khách sạn – resort.', steps: [
+          { code: '01', name: 'Thiết kế hệ thống giám sát', text: 'Vị trí, góc quan sát, vùng phủ và yêu cầu lưu trữ CCTV.' },
+          { code: '02', name: 'Hạ tầng mạng & Wi-Fi', text: 'Mạng nội bộ, Data/Telecom, PoE, đường trục và phương án dự phòng.' },
+          { code: '03', name: 'Tích hợp & kiểm soát vận hành', text: 'Phân quyền truy cập, bảo vệ dữ liệu, giám sát từ xa và bàn giao.' }
+        ]},
+        { num: '11', group: 'tech', title: 'Tư vấn giải pháp phần mềm quản lý', subtitle: 'Nền tảng công nghệ phù hợp mô hình, quy mô và vận hành.', steps: [
+          { code: '01', name: 'PMS & POS đồng bộ', text: 'Quản lý khách sạn (đặt phòng, buồng phòng, thanh toán) và nhà hàng.' },
+          { code: '02', name: 'CRM / VIP & OTA', text: 'Quản lý thành viên, kết nối kênh bán phòng trực tuyến và tối ưu doanh thu.' },
+          { code: '03', name: 'Tiếp thị điện tử', text: 'Email Marketing, chăm sóc khách hàng và tăng tỷ lệ quay lại.' }
+        ]},
+        { num: '12', group: 'ops', title: 'Soft Opening & Grand Opening', subtitle: 'Từ vận hành thử đến khai trương chính thức: kiểm chứng chất lượng và kích hoạt kinh doanh.', steps: [
+          { code: '01', name: 'Giai đoạn 1 – Soft Opening', text: 'Vận hành thử, kiểm tra quy trình liên bộ phận và khắc phục điểm nghẽn.' },
+          { code: '02', name: 'Giai đoạn 2 – Grand Opening', text: 'Điều phối nghi thức khai trương, đón tiếp VIP, đối tác và truyền thông.' },
+          { code: '03', name: 'Sau sự kiện & tăng trưởng', text: 'Theo dõi doanh thu, phản hồi khách hàng và ổn định nhịp kinh doanh.' }
+        ]}
+      ];
+
+      const consultSelect = document.getElementById('consultCategory');
+      if (consultSelect) {
+        consultSelect.innerHTML = [
+          '<option value="Tư vấn tổng thể (3 giai đoạn)">Tư vấn tổng thể (3 giai đoạn)</option>',
+          ...capabilities.map(c => `<option value="${c.num}. ${c.title}">${c.num}. ${c.title}</option>`)
+        ].join('');
+      }
+
+      const capabilitiesList = document.getElementById('capabilitiesList');
+      const capFilterBtns = document.querySelectorAll('.cap-filter');
+      let currentCapFilter = 'all';
+
+      function renderCapabilities() {
+        if (!capabilitiesList) return;
+        const rows = currentCapFilter === 'all' ? capabilities : capabilities.filter(c => c.group === currentCapFilter);
+        capabilitiesList.innerHTML = rows.map(c => `
+          <button type="button" data-dossier-id="${c.num}"
+            class="editorial-card text-left bg-ric-paper border hairline-gold p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.22em]">
+                <span class="text-ric-gold font-semibold">${c.num}</span>
+                <span class="text-ric-umber">${groupNames[c.group]}</span>
+              </div>
+              <h3 class="mt-4 font-serif text-2xl text-ric-ink font-normal group-hover:text-ric-gold transition-colors">${c.title}</h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-ric-umber leading-relaxed font-light">${c.subtitle}</p>
+            </div>
+            <span class="mt-6 pt-4 border-t hairline-gold text-[10px] uppercase tracking-[0.22em] text-ric-ink flex items-center justify-between">
+              <span>Mở hồ sơ 01–03</span>
+              <span class="text-ric-gold group-hover:translate-x-1 transition-transform">→</span>
+            </span>
+          </button>
+        `).join('');
+      }
+
+      capFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCapFilter = btn.dataset.capFilter;
+          capFilterBtns.forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'cap-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border border-ric-ink bg-ric-ink text-ric-paper transition'
+              : 'cap-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border hairline-gold bg-ric-paper text-ric-ink hover:border-ric-ink transition';
+          });
+          renderCapabilities();
+        });
+      });
+      renderCapabilities();
+
+      // Slide-over Dossier Drawer
+      const dossierDrawer = document.getElementById('dossierDrawer');
+      const dossierPanel = document.getElementById('dossierPanel');
+      let activeDossierItem = null;
+
+      function openDossier(num) {
+        const cap = capabilities.find(c => c.num === num);
+        if (!cap || !dossierDrawer || !dossierPanel) return;
+        activeDossierItem = cap;
+        document.getElementById('dossierMeta').textContent = `Hạng mục ${cap.num} • ${groupNames[cap.group]}`;
+        document.getElementById('dossierTitle').textContent = cap.title;
+        document.getElementById('dossierSubtitle').textContent = cap.subtitle;
+        document.getElementById('dossierSteps').innerHTML = cap.steps.map(s => `
+          <div class="border hairline-gold bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="font-serif text-xl text-ric-gold">${s.code}</span>
+              <h4 class="text-sm font-semibold text-ric-ink">${s.name}</h4>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-ric-umber leading-relaxed font-light">${s.text}</p>
+          </div>
+        `).join('');
+        dossierDrawer.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        requestAnimationFrame(() => dossierPanel.classList.remove('translate-x-full'));
+      }
+
+      function closeDossier() {
+        if (!dossierDrawer || !dossierPanel) return;
+        dossierPanel.classList.add('translate-x-full');
+        setTimeout(() => {
+          dossierDrawer.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden');
+        }, 320);
+      }
+
+      capabilitiesList?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-dossier-id]');
+        if (btn) openDossier(btn.dataset.dossierId);
+      });
+      document.getElementById('closeDossierBtn')?.addEventListener('click', closeDossier);
+      document.getElementById('closeDossierFooter')?.addEventListener('click', closeDossier);
+      document.getElementById('dossierBackdrop')?.addEventListener('click', closeDossier);
+
+      // Organization Chart 5 Divisions + Detail Drawer/Panel
+      const divisions = [
+        { code: '01', title: 'Quản lý vận hành tổng thể', lead: 'Giám sát lưu trú, buồng phòng & hạ tầng kỹ thuật', groups: [
+          { label: 'Room Division', items: ['Lễ tân', 'Đặt phòng', 'Tổng đài', 'Bellman'] },
+          { label: 'Housekeeping', items: ['Giám sát tầng', 'Nhân viên buồng', 'Giặt là', 'Cây cảnh'] },
+          { label: 'Kỹ thuật & An ninh', items: ['An ninh', 'Kỹ thuật bảo trì'] }
+        ]},
+        { code: '02', title: 'Ẩm thực F&B', lead: 'Điều hành nhà hàng, quầy bar, tiệc & tiêu chuẩn vệ sinh', groups: [
+          { label: 'Vận hành & Bếp', items: ['Nhà hàng', 'Hostess', 'Bar', 'Tổ chức sự kiện', 'Steward', 'Tạp vụ bếp'] }
+        ]},
+        { code: '03', title: 'Hành chính – Nhân sự – Kế toán', lead: 'Kiểm soát tài chính, pháp lý, tuyển dụng & đào tạo', groups: [
+          { label: 'Nhân sự', items: ['Hành chính – Nhân sự', 'Tuyển dụng', 'Đào tạo', 'Chính sách & Phúc lợi'] },
+          { label: 'Tài chính', items: ['Kế toán – Tài chính', 'Kế toán tổng hợp', 'Kế toán kho', 'Kiểm soát nội bộ'] }
+        ]},
+        { code: '04', title: 'Kinh doanh – Marketing', lead: 'Tăng trưởng doanh thu, trải nghiệm khách & dịch vụ bổ trợ', groups: [
+          { label: 'Trải nghiệm & Bán hàng', items: ['Spa – Massage', 'Fitness – Gym', 'Hồ bơi – Giải trí', 'Kids Club', 'Entertainment', 'Shuttle service'] }
+        ]},
+        { code: '05', title: 'Dịch vụ hỗ trợ', lead: 'Hậu cần vật tư, cảnh quan & tiện ích bổ sung', groups: [
+          { label: 'Hậu cần', items: ['Cửa hàng tiện lợi', 'Mua sắm vật tư', 'Bộ phận cảnh quan'] }
+        ]}
+      ];
+
+      let activeOrgIdx = 0;
+      const orgTabs = document.getElementById('orgTabs');
+      const orgDetailPanel = document.getElementById('orgDetailPanel');
+
+      function renderOrg() {
+        if (!orgTabs || !orgDetailPanel) return;
+        orgTabs.innerHTML = divisions.map((d, i) => {
+          const active = i === activeOrgIdx;
+          return `
+            <button type="button" role="tab" aria-selected="${active}" data-org-idx="${i}"
+              class="text-left p-4 border transition-colors ${active ? 'border-ric-gold bg-ric-gold text-ric-obsidian' : 'border-ric-paper/20 bg-ric-obsidian/70 text-ric-paper hover:border-ric-gold/60'}">
+              <span class="block text-[10px] uppercase tracking-[0.22em] ${active ? 'text-ric-obsidian/80' : 'text-ric-goldLight'}">Khối ${d.code}</span>
+              <span class="mt-1 block font-serif text-lg leading-snug">${d.title}</span>
+            </button>
+          `;
+        }).join('');
+
+        const cur = divisions[activeOrgIdx];
+        orgDetailPanel.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-ric-gold/30">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-ric-goldLight">Chi tiết Khối ${cur.code}</p>
+              <h3 class="mt-1 font-serif text-3xl text-ric-paper font-normal">${cur.title}</h3>
+              <p class="mt-1 text-xs text-ric-paper/70 font-light">${cur.lead}</p>
+            </div>
+            <button type="button" data-open-consult class="border border-ric-gold text-ric-goldLight hover:bg-ric-gold hover:text-ric-obsidian text-[10px] uppercase tracking-[0.22em] px-5 py-2.5 self-start transition">
+              Tư vấn nhân sự khối này
+            </button>
+          </div>
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${cur.groups.map(g => `
+              <div class="border border-ric-paper/15 bg-ric-obsidian/60 p-5">
+                <p class="text-[10px] uppercase tracking-[0.22em] text-ric-goldLight mb-3">${g.label}</p>
+                <ul class="space-y-2 text-xs text-ric-paper/85">
+                  ${g.items.map(it => `<li class="flex items-center gap-2"><span class="w-1 h-1 bg-ric-gold"></span><span>${it}</span></li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      orgTabs?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-org-idx]');
+        if (!btn) return;
+        activeOrgIdx = Number(btn.dataset.orgIdx);
+        renderOrg();
+      });
+      renderOrg();
+
+      // Featured Projects & Awards
+      const projects = [
+        {
+          cat: 'hotel',
+          location: 'Đà Nẵng',
+          badge: 'World Travel Awards 2024 • Agoda 9.4',
+          name: 'NEWCC Hotel & Serviced Apartment',
+          desc: '64 phòng (49 City View, 7 City & Park View, 8 Family Suite 2 phòng ngủ) cùng 2 nhà hàng/Bistro; đề cử Vietnam’s Leading Serviced Apartments 2024.'
+        },
+        {
+          cat: 'hotel',
+          location: 'Bình Châu',
+          badge: 'Resort Complex',
+          name: 'Lagoona Resort Village',
+          desc: 'Quần thể nghỉ dưỡng gồm Lagoona Nature Resort và Lagoona Royale Resort & Spa tại Bình Châu, Bà Rịa – Vũng Tàu.'
+        },
+        {
+          cat: 'events-fb',
+          location: 'Hải Phòng',
+          badge: 'Convention & Banquet',
+          name: 'The Opera',
+          desc: 'Trung tâm tiệc cưới và hội nghị quy mô với hệ thống âm thanh, ánh sáng và trình chiếu tiêu chuẩn.'
+        },
+        {
+          cat: 'hotel',
+          location: 'Hạ Long',
+          badge: 'Coastal Hospitality',
+          name: 'Blumeria',
+          desc: 'Dự án nghỉ dưỡng và dịch vụ ven biển trong danh mục triển khai của hệ sinh thái vận hành.'
+        },
+        {
+          cat: 'events-fb',
+          location: 'Việt Nam',
+          badge: 'Bistro & F&B',
+          name: 'Elite Bistro',
+          desc: 'Mô hình ẩm thực tinh tế, chuẩn hóa dịch vụ bàn, quầy bar và trải nghiệm khách hàng.'
+        },
+        {
+          cat: 'hotel',
+          location: 'Kon Tum',
+          badge: '5-Star • 162 Keys',
+          name: 'Dakbla Hotel',
+          desc: '12 tầng nổi và 1 tầng hầm (17.100 m² sàn), hội nghị, buffet, hồ bơi vô cực, lounge và 3 phòng Golf 3D.'
+        }
+      ];
+
+      const projectsShowcase = document.getElementById('projectsShowcase');
+      const projFilterBtns = document.querySelectorAll('.proj-filter');
+      let currentProjFilter = 'all';
+
+      function renderProjects() {
+        if (!projectsShowcase) return;
+        const rows = currentProjFilter === 'all' ? projects : projects.filter(p => p.cat === currentProjFilter);
+        projectsShowcase.innerHTML = rows.map(p => `
+          <article class="editorial-card bg-ric-paper border hairline-gold p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.2em]">
+                <span class="text-ric-gold font-medium">${p.location}</span>
+                <span class="text-ric-umber">${p.badge}</span>
+              </div>
+              <h3 class="mt-4 font-serif text-2xl text-ric-ink font-normal">${p.name}</h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-ric-umber leading-relaxed font-light">${p.desc}</p>
+            </div>
+            <div class="mt-6 pt-4 border-t hairline-gold flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-ric-umber">
+              <span>Profile Reference</span>
+              <button type="button" data-open-consult class="text-ric-ink hover:text-ric-gold transition">Yêu cầu hồ sơ →</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      projFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentProjFilter = btn.dataset.projFilter;
+          projFilterBtns.forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'proj-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border border-ric-ink bg-ric-ink text-ric-paper transition'
+              : 'proj-filter px-4 py-2 text-[11px] uppercase tracking-[0.18em] border hairline-gold bg-ric-paper text-ric-ink hover:border-ric-ink transition';
+          });
+          renderProjects();
+        });
+      });
+      renderProjects();
+
+      // Consultation Modal Logic
+      const consultModal = document.getElementById('consultModal');
+      const consultForm = document.getElementById('consultForm');
+      const consultFeedback = document.getElementById('consultFeedback');
+
+      function openConsultModal(preset) {
+        if (!consultModal) return;
+        if (preset && consultSelect) consultSelect.value = preset;
+        consultFeedback?.classList.add('hidden');
+        consultModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeConsultModal() {
+        consultModal?.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-consult]')) openConsultModal();
+      });
+
+      document.getElementById('dossierBookBtn')?.addEventListener('click', () => {
+        const preset = activeDossierItem ? `${activeDossierItem.num}. ${activeDossierItem.title}` : undefined;
+        closeDossier();
+        setTimeout(() => openConsultModal(preset), 240);
+      });
+
+      document.getElementById('closeConsultBtn')?.addEventListener('click', closeConsultModal);
+      document.getElementById('cancelConsultBtn')?.addEventListener('click', closeConsultModal);
+      consultModal?.addEventListener('click', (e) => { if (e.target === consultModal) closeConsultModal(); });
+
+      consultForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('consultName')?.value.trim() || '';
+        const phone = document.getElementById('consultPhone')?.value.trim() || '';
+        const cat = consultSelect?.value || '';
+        if (consultFeedback) {
+          consultFeedback.innerHTML = `Đã ghi nhận yêu cầu cho <strong>${name}</strong> (${phone}) — <strong>${cat}</strong>. Hotline hỗ trợ nhanh: <strong>0984 555 664</strong> | <strong>0357 7777 39</strong>.`;
+          consultFeedback.classList.remove('hidden');
+        }
+        showToast('Đã gửi yêu cầu tư vấn.');
+        consultForm.reset();
+        if (consultSelect && cat) consultSelect.value = cat;
+      });
+
+      // Mobile menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn?.addEventListener('click', () => {
+        const hidden = mobileMenu?.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!hidden));
+      });
+      mobileMenu?.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Escape key closes active overlay
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (consultModal && !consultModal.classList.contains('hidden')) return closeConsultModal();
+        if (dossierDrawer && !dossierDrawer.classList.contains('hidden')) return closeDossier();
+      });
+    })();
+  </script>
+</body>
+</html>
