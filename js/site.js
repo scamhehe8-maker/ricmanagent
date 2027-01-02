@@ -60,4 +60,52 @@
       form.reset();
     });
   }
+
+  /* Voice đọc nội dung — Web Speech API */
+  var speaking = false;
+  var currentUtterance = null;
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-speak]');
+    if (!btn) return;
+    var section = btn.getAttribute('data-speak');
+    var el = document.getElementById(section);
+    if (!el) return;
+    if (speaking && currentUtterance) {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      btn.textContent = 'Nghe';
+      return;
+    }
+    var text = el.innerText || el.textContent;
+    if (!text) return;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'vi-VN';
+    u.rate = 0.95;
+    var voices = window.speechSynthesis.getVoices();
+    var vi = voices.find(function (v) { return v.lang.startsWith('vi'); });
+    if (vi) u.voice = vi;
+    u.onend = function () { speaking = false; btn.textContent = 'Nghe'; };
+    u.onerror = function () { speaking = false; btn.textContent = 'Nghe'; };
+    window.speechSynthesis.speak(u);
+    speaking = true;
+    currentUtterance = u;
+    btn.textContent = 'Dừng';
+  });
+
+  /* Accordion */
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('[data-accordion]');
+    if (!trigger) return;
+    var target = document.getElementById(trigger.getAttribute('data-accordion'));
+    if (!target) return;
+    var isOpen = target.classList.contains('open');
+    $$('.accordion-content').forEach(function (el) { el.classList.remove('open'); el.style.maxHeight = null; });
+    $$('.accordion-trigger').forEach(function (el) { el.classList.remove('active'); });
+    if (!isOpen) {
+      target.classList.add('open');
+      target.style.maxHeight = target.scrollHeight + 'px';
+      trigger.classList.add('active');
+    }
+  });
+
 })();
