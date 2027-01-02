@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16120F"/>
+      <stop offset="100%" stop-color="#2A221D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g3)"/>
+  <rect x="120" y="120" width="420" height="340" fill="#6A5A4E" opacity="0.15"/>
+  <rect x="660" y="120" width="420" height="340" fill="#6A5A4E" opacity="0.08"/>
+  <circle cx="300" cy="300" r="100" fill="none" stroke="#C6A467" stroke-width="2" opacity="0.4"/>
+  <circle cx="300" cy="300" r="60" fill="none" stroke="#D8BE94" stroke-width="1" opacity="0.3"/>
+  <text x="600" y="280" font-family="Cormorant Garamond, Georgia, serif" font-size="44" font-weight="700" fill="#F5F1EA" text-anchor="middle">Quản lý vận hành</text>
+  <text x="600" y="340" font-family="Be Vietnam Pro, sans-serif" font-size="18" fill="#D8BE94" text-anchor="middle">Lưu trú · Ẩm thực · KPI · S.O.P · Đào tạo đội ngũ</text>
+  <rect x="120" y="460" width="180" height="3" fill="#C6A467"/>
+  <text x="600" y="520" font-family="Be Vietnam Pro, sans-serif" font-size="20" fill="#FCF9F4" text-anchor="middle">RIC Management — Giữ chất lượng dịch vụ, tối ưu chi phí dài hạn</text>
+</svg>
